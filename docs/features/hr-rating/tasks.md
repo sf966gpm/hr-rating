@@ -42,9 +42,9 @@
 
 ### 5. Создать модели, связи и factories
 
-- [ ] Создать модели `Recruiter`, `Review`, `Criterion` и описание строки связи `ReviewAnswer` через `#[join_row]`.
-- [ ] Добавить связи: recruiter → reviews; review → recruiter и criteria; criterion → reviews через `review_answers` с полем `answer`.
-- [ ] Добавить factories для `Recruiter`, `Review` и `Criterion`; экспортировать модели и factories из `src/models/mod.rs`.
+- [x] Создать модели `Recruiter`, `Review`, `Criterion` и описание строки связи `ReviewAnswer` через `#[join_row]`.
+- [x] Добавить связи: recruiter → reviews; review → recruiter и criteria; criterion → reviews через `review_answers` с полем `answer`.
+- [x] Добавить factories для `Recruiter`, `Review` и `Criterion`; экспортировать модели и factories из `src/models/mod.rs`.
 
 ### 6. Добавить ручной seeder критериев
 
