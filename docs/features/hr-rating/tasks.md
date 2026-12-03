@@ -12,10 +12,10 @@
 
 ### 1. Перейти с React starter на Vue 3
 
-- [ ] Удалить Welcome/demo-компоненты и terrain demo assets из frontend starter.
-- [ ] Убрать React-зависимости и подключить Vue 3, Inertia Vue adapter и совместимые версии shadcn-vue/Lucide Vue.
-- [ ] Перевести entrypoint, Vite и TypeScript конфигурацию на Vue; оставить CSR и текущую backend-маршрутизацию.
-- [ ] Не переносить демоданные и временное хранение состояния из `prototype.html`.
+- [x] Удалить Welcome/demo-компоненты и terrain demo assets из frontend starter.
+- [x] Убрать React-зависимости и подключить Vue 3, Inertia Vue adapter и совместимые версии shadcn-vue/Lucide Vue.
+- [x] Перевести entrypoint, Vite и TypeScript конфигурацию на Vue; оставить CSR и текущую backend-маршрутизацию.
+- [x] Не переносить демоданные и временное хранение состояния из `prototype.html`.
 
 ### 2. Очистить backend starter
 
