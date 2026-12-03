@@ -20,3 +20,5 @@
 .idea
 
 /backups/
+
+.env.testing

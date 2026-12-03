@@ -102,3 +102,14 @@ restore-run:
 down:
 	@if [ -n "$$(docker compose ps -aq)" ]; then docker compose down; fi
 	@if [ -n "$$(docker compose -p lrust-prod -f prod-compose.yaml ps -aq)" ]; then docker compose -p lrust-prod -f prod-compose.yaml down; fi
+
+.PHONY: test
+test: .env.testing
+	@set -eu; \
+		trap 'docker compose -p lrust-tests -f test-compose.yaml down' EXIT; \
+		docker compose -p lrust-tests -f test-compose.yaml build tests; \
+		docker compose -p lrust-tests -f test-compose.yaml up -d --wait postgres-test; \
+		docker compose -p lrust-tests -f test-compose.yaml run --rm --no-deps tests
+
+.env.testing:
+	cp -n .env.testing.example .env.testing

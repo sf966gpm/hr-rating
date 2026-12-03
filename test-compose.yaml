@@ -1,0 +1,37 @@
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: docker/dev.Dockerfile
+    user: "1000:1000"
+    env_file: .env.testing
+    environment:
+      HOME: /tmp
+      CARGO_HOME: /tmp/cargo
+      APP_ENV: testing
+      DB_CONNECTION: postgres
+      DATABASE_URL: postgres://test:test@postgres-test:5432/hr_rating_test
+    command: ["cargo", "test", "--locked"]
+    volumes:
+      - .:/app
+      - cargo_cache:/tmp/cargo
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+
+  postgres-test:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: hr_rating_test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d hr_rating_test"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  cargo_cache:

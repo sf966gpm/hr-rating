@@ -10,3 +10,5 @@ storage
 target
 
 backups
+
+.env.testing
