@@ -19,10 +19,10 @@
 
 ### 2. Очистить backend starter
 
-- [ ] Удалить `User` model/factory, auth wiring и тестовый пользовательский seeder.
-- [ ] Удалить demo web/API/channel routes и связанные starter handlers/tests; оставить health endpoint `/up` и 404 fallback.
-- [ ] Убрать создание `users`, сохранив таблицу `sessions` и её nullable поле `user_id`: database session driver Laravel for Rust 0.1.4 обращается к этому столбцу даже для гостевой сессии. Сохранить отдельные cache/jobs migrations, нужные текущей конфигурации.
-- [ ] Убедиться, что Inertia middleware продолжает работать сессиями без аутентификации.
+- [x] Удалить `User` model/factory, auth wiring и тестовый пользовательский seeder.
+- [x] Удалить demo web/API/channel routes и связанные starter handlers/tests; оставить health endpoint `/up` и 404 fallback.
+- [x] Убрать создание `users`, сохранив таблицу `sessions` и её nullable поле `user_id`: database session driver Laravel for Rust 0.1.4 обращается к этому столбцу даже для гостевой сессии. Сохранить отдельные cache/jobs migrations, нужные текущей конфигурации.
+- [x] Убедиться, что Inertia middleware продолжает работать сессиями без аутентификации.
 
 ## Схема и справочник
 
