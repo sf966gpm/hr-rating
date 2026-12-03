@@ -51,7 +51,17 @@ const openReview = ref<number | null>(null);
                     ><UserRound class="size-6"
                 /></span>
                 <div>
-                    <h1 class="text-[26px] font-bold tracking-tight">@{{ props.recruiter.telegram_username }}</h1>
+                    <h1 class="text-[26px] font-bold tracking-tight">
+                        <a
+                            :href="`https://t.me/${props.recruiter.telegram_username}`"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 decoration-[#16803e] decoration-2 underline-offset-4 hover:text-[#16803e] hover:underline"
+                            :aria-label="`Открыть Telegram профиль @${props.recruiter.telegram_username} в новой вкладке`"
+                        >
+                            @{{ props.recruiter.telegram_username }}<ExternalLink class="size-4 text-[#718078]" />
+                        </a>
+                    </h1>
                     <p class="mt-1 text-sm text-[#718078]">Карточка рекрутера</p>
                 </div>
             </div>

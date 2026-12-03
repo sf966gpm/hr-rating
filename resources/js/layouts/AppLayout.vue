@@ -49,9 +49,6 @@ const page = usePage();
                         <span class="hidden lg:inline">hr-rating</span><span>/</span
                         ><strong class="font-semibold text-[#17251e]">{{ title }}</strong>
                     </div>
-                    <span class="rounded-md border border-[#e0e7e2] px-2 py-1 text-xs text-[#718078]"
-                        >Локальное приложение</span
-                    >
                 </div>
                 <nav
                     class="flex gap-1 overflow-x-auto border-t border-[#eef2ef] px-3 py-2 lg:hidden"
