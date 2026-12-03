@@ -1,34 +1,88 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HR Rating
 
-## About Laravel
+Локальное приложение для оценки взаимодействия с рекрутерами. Оно хранит историю оценок, показывает рейтинг по отдельным анкетам и общий рейтинг рекрутера, рассчитанный как среднее арифметическое.
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+В приложение входят реестр рекрутеров, пошаговая форма оценки и справочник критериев со штрафами. Рекрутер создаётся при сохранении первой оценки. Авторизация не требуется.
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+## Технологии
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Backend: Laravel for Rust.
+- Frontend: Vue 3, TypeScript, Inertia.js, Tailwind CSS 4.
+- База данных: PostgreSQL.
 
-## Learning Laravel
+## Требования
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+- Rust 1.99 или новее.
+- Node.js 22.18+, 24.11+ или 26+ и npm.
+- PostgreSQL.
 
-## Code of Conduct
+## Локальный запуск
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. Запустите PostgreSQL из `compose.yaml`:
 
-## Security Vulnerabilities
+   ```sh
+   docker compose up -d postgres
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   Compose создаёт базу `app`, пользователя `postgres` и публикует порт контейнера `5432` на локальный порт `5555`.
 
-## License
+2. Создайте файл окружения:
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```sh
+   cp .env.example .env
+   ```
+
+   `.env.example` уже содержит локальные параметры подключения из `compose.yaml`.
+
+3. Установите frontend-зависимости:
+
+   ```sh
+   npm ci
+   ```
+
+4. Создайте таблицы:
+
+   ```sh
+   laravel migrate
+   ```
+
+   Если команда `laravel` недоступна, используйте `cargo run -- migrate`.
+
+5. Вручную заполните справочник начальными критериями:
+
+   ```sh
+   laravel db:seed criteria
+   ```
+
+   Или, если команда `laravel` недоступна:
+
+   ```sh
+   cargo run -- db:seed criteria
+   ```
+
+   Seeder автоматически не запускается при старте приложения. Он заполняет справочник только тогда, когда таблица `criteria` пуста; повторный запуск при наличии записей ничего не меняет.
+
+6. Запустите backend, worker очереди и Vite:
+
+   ```sh
+   npm run dev
+   ```
+
+   Откройте адрес из `APP_URL` — по умолчанию `http://localhost:8000`.
+
+## Команды разработки
+
+```sh
+npm run types:check  # Проверить типы Vue и TypeScript
+npm run build        # Собрать frontend
+cargo fmt            # Форматировать Rust-код
+cargo check          # Проверить компиляцию Rust-кода
+```
+
+## Документация HR Rating
+
+- [Функциональные требования](docs/features/hr-rating/requirements.feature)
+- [Правила и критерии рейтинга](docs/features/hr-rating/rating.md)
+- [Требования к интерфейсу](docs/features/hr-rating/frontend.md)
+- [Схема базы данных](docs/features/hr-rating/database.dbml)
+- [Интерактивный прототип](docs/features/hr-rating/prototype.html)
