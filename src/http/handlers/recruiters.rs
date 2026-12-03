@@ -46,9 +46,94 @@ struct RecruiterStats {
     blacklist_count: usize,
 }
 
+#[derive(Serialize)]
+struct RecruiterProfile {
+    id: i64,
+    telegram_username: String,
+    created_at: laravel::time::Timestamp,
+    rating: Option<f64>,
+    category: Option<RatingCategory>,
+    review_count: usize,
+    last_review_date: Option<laravel::time::civil::Date>,
+    reviews: Vec<ReviewDetails>,
+}
+
+#[derive(Serialize)]
+struct ReviewDetails {
+    id: i64,
+    date: laravel::time::civil::Date,
+    rating: u8,
+    category: RatingCategory,
+    comment: String,
+    answers: Vec<AnswerDetails>,
+}
+
+#[derive(Serialize)]
+struct AnswerDetails {
+    criterion_id: i64,
+    name: String,
+    question: String,
+    answer: bool,
+    penalty: i16,
+    applied_penalty: i16,
+}
+
 struct RecruiterData {
     row: RecruiterRow,
     review_scores: Vec<(laravel::time::civil::Date, u8)>,
+}
+
+pub async fn show(recruiter: Recruiter) -> laravel::Result<Page> {
+    let mut recruiter = recruiter;
+    recruiter.load(Recruiter::reviews.with(Review::criteria)).await?;
+
+    let mut reviews = recruiter
+        .reviews
+        .iter()
+        .map(|review| {
+            let answers = review
+                .criteria
+                .iter()
+                .map(|criterion| {
+                    let answer = criterion.join.answer;
+                    AnswerDetails {
+                        criterion_id: criterion.id,
+                        name: criterion.name.clone(),
+                        question: criterion.question.clone(),
+                        answer,
+                        penalty: criterion.penalty,
+                        applied_penalty: if answer { 0 } else { criterion.penalty },
+                    }
+                })
+                .collect::<Vec<_>>();
+            let rating = rating::review_score(answers.iter().map(|answer| (answer.answer, answer.penalty)));
+
+            ReviewDetails {
+                id: review.id,
+                date: review.date,
+                rating,
+                category: rating::category(f64::from(rating)),
+                comment: review.comment.clone(),
+                answers,
+            }
+        })
+        .collect::<Vec<_>>();
+
+    reviews.sort_by(|left, right| right.date.cmp(&left.date).then_with(|| right.id.cmp(&left.id)));
+    let rating = rating::overall_rating(reviews.iter().map(|review| review.rating));
+    let last_review_date = reviews.first().map(|review| review.date);
+    let profile = RecruiterProfile {
+        id: recruiter.id,
+        telegram_username: recruiter.telegram_username,
+        created_at: recruiter.created_at,
+        rating,
+        category: rating.map(rating::category),
+        review_count: reviews.len(),
+        last_review_date,
+        reviews,
+    };
+
+    Ok(inertia::render("Recruiters/Show", props! { recruiter => profile }))
 }
 
 pub async fn index(Query(filters): Query<RecruiterFilters>) -> laravel::Result<Page> {
