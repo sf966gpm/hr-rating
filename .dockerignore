@@ -1,0 +1,12 @@
+.git
+.env
+.idea
+.vite
+bootstrap/ssr
+node_modules
+public/build
+public/hot
+storage
+target
+
+backups

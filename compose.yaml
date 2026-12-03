@@ -1,7 +1,50 @@
 services:
+  proxy:
+    image: nginx:stable-alpine
+    ports:
+      - "${PROXY_PORT:-4214}:8000"
+    volumes:
+      - ./docker/nginx.dev.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8000/up"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/dev.Dockerfile
+    env_file: .env
+    user: "1000:1000"
+    command: ["sh", "-ec", "cargo build --locked && exec npm run dev"]
+    environment:
+      HOME: /tmp
+      CARGO_HOME: /tmp/cargo
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/app
+      SERVER_HOST: 0.0.0.0
+      VITE_DEV_PROXY: "true"
+      VITE_USE_POLLING: "${VITE_USE_POLLING:-false}"
+    volumes:
+      - .:/app
+      - cargo_cache:/tmp/cargo
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://127.0.0.1:5173/__vite/@vite/client >/dev/null && curl -fsS http://127.0.0.1:8000/up >/dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 2m
+
   postgres:
     image: postgres:18
-    container_name: postgres
     restart: unless-stopped
     ports:
       - "5555:5432"
@@ -18,4 +61,5 @@ services:
       retries: 5
 
 volumes:
+  cargo_cache:
   postgres_data:
