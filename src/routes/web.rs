@@ -10,6 +10,7 @@ pub fn routes(route: &mut Router) {
     route.post("/criteria/{criterion}/archive", criterion_archives::store);
     route.post("/criteria/{criterion}/restoration", criterion_restorations::store);
     route.get("/recruiters/{recruiter}", recruiters::show);
+    route.get("/reviews/create", reviews::create);
     route.post("/reviews", reviews::store);
     route.fallback(async || laravel::abort(404));
 }

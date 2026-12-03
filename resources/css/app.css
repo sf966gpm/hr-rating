@@ -1,8 +1,77 @@
 @import 'tailwindcss';
 
+@theme {
+    --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html {
+    color-scheme: light;
+}
+body {
+    margin: 0;
+    min-width: 320px;
+    background: #f5f8f6;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+}
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+button {
+    cursor: pointer;
+}
+button:disabled {
+    cursor: not-allowed;
+}
+:focus-visible {
+    outline: 2px solid #718078;
+    outline-offset: 2px;
+}
+
+@layer components {
+    .nav-item {
+        @apply flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-[#516158] transition-colors hover:bg-[#edf5ef] hover:text-[#166534];
+    }
+    .nav-item-active {
+        @apply bg-[#e1f2e6] text-[#166534];
+    }
+    .mobile-nav-item {
+        @apply rounded-md px-3 py-1.5 text-sm font-medium text-[#516158];
+    }
+    .mobile-nav-active {
+        @apply bg-[#e1f2e6] text-[#166534];
+    }
+    .answer-option {
+        @apply flex min-h-[58px] w-full items-center gap-3 rounded-lg border border-[#dbe4dd] bg-white px-4 text-left text-base font-semibold transition hover:bg-[#f8faf8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16803e];
+    }
+    .answer-option strong {
+        @apply ml-auto text-sm font-semibold text-[#718078];
+    }
+    .answer-radio {
+        @apply grid size-[21px] place-items-center rounded-full border border-[#c5cfc7];
+    }
+    .answer-yes-selected {
+        @apply border-[#16803e] bg-[#eaf7ed] text-[#166534];
+    }
+    .answer-no-selected {
+        @apply border-[#d05c65] bg-[#fff1f2] text-[#b42330];
+    }
+    .answer-yes-selected strong,
+    .answer-no-selected strong {
+        @apply text-current;
+    }
+    .answer-yes-selected .answer-radio,
+    .answer-no-selected .answer-radio {
+        @apply border-[6px] border-current bg-white;
+    }
+}
+
 @source '../js';
 
 @source not '../../src';
 @source not '../../storage';
 @source not '../../target';
-
