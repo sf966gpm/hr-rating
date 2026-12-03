@@ -1,6 +1,15 @@
 # Laravel for Rust Application
 
-This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend.
+## Project Documentation
+
+Documentation in `docs/` is the source of truth for project requirements and implementation decisions. Keep it up to date as requirements are clarified.
+
+## Commit Messages
+
+- Use Conventional Commits for every commit, following `type(scope): description` (for example, `feat(evaluations): add scoring criteria`).
+- Use a suitable type such as `feat`, `fix`, `docs`, `refactor`, `test`, `build`, or `chore`; keep the description concise and imperative.
+
+This is a full-stack Laravel for Rust application with an Inertia + Vue 3 + TypeScript + Tailwind CSS 4 frontend.
 
 ## Project Layout
 

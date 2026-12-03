@@ -1,0 +1,39 @@
+Project hr_rating {
+  database_type: 'PostgreSQL'
+}
+
+Table recruiters {
+  id bigint [pk, increment]
+  telegram_username varchar(32) [not null, unique]
+  created_at timestamp [not null, default: `now()`]
+}
+
+Table reviews {
+  id bigint [pk, increment]
+  recruiter_id bigint [not null]
+  date date [not null]
+  comment text [not null]
+
+}
+
+Table criteria {
+  id bigint [pk, increment]
+  name varchar(100) [not null]
+  question text [not null]
+  penalty smallint [not null]
+  archived boolean [not null, default: false]
+}
+
+Table review_answers {
+  review_id bigint [not null]
+  criterion_id bigint [not null]
+  answer boolean [not null]
+
+  indexes {
+    (review_id, criterion_id) [pk]
+  }
+}
+
+Ref: reviews.recruiter_id > recruiters.id
+Ref: review_answers.review_id > reviews.id
+Ref: review_answers.criterion_id > criteria.id
