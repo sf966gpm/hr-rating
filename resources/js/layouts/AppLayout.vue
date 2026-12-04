@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { usePage, Link } from '@inertiajs/vue3';
+import { Head, usePage, Link } from '@inertiajs/vue3';
 import { ClipboardList, LayoutDashboard, Plus, ShieldCheck } from '@lucide/vue';
 
 defineProps<{
@@ -11,6 +11,7 @@ const page = usePage();
 </script>
 
 <template>
+    <Head :title="title" />
     <div class="min-h-screen bg-[#f5f8f6] text-[#17251e]">
         <aside
             class="fixed inset-y-0 left-0 z-20 hidden w-[228px] flex-col border-r border-[#e0e7e2] bg-[#fbfdfb] px-4 py-6 lg:flex"
